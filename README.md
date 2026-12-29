@@ -1,18 +1,24 @@
 # Formula Kite Wind
 
-Wind-data analysis tools for Formula Kite training and racing.
+A lightweight command-line tool for analyzing session wind observations.
 
-## Purpose
+## Run
 
-Compare observed wind conditions and forecasts, making wind speed, direction, and variability easier to review after a session.
+Python 3.10+; no external dependencies.
 
-## Project scope
+```bash
+python wind.py examples/synthetic.csv
+python -m unittest -v
+```
 
-- Normalize wind observations to knots and degrees.
-- Summarize speed, gusts and circular mean direction.
-- Flag missing or invalid samples.
-- Explore forecast-versus-observation comparisons.
+CSV columns: `speed_kt` (knots), `direction_deg` (meteorological wind-from direction, 0° = north), optional `gust_kt` (knots; defaults to observed speed if omitted). Additional columns are ignored.
 
-## Status
+Outputs include mean speed, max gust, circular mean direction and directional consistency (resultant length, 0–1). Calm samples are excluded from direction averaging; an undefined circular mean returns null.
 
-Initial project documentation. No validated forecast model or public dataset has been released yet.
+## Sample data
+
+The example CSV is synthetic, not race telemetry. This prototype uses equally weighted observations; it does not forecast wind or adjust for irregular sampling intervals.
+
+## Roadmap
+
+Forecast comparison, time-series plots, sensor calibration and field validation.
